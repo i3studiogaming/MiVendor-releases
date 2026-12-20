@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Returning to MiVendor</title>
+<style>body{font-family:Segoe UI,-apple-system,Arial,sans-serif;text-align:center;padding-top:80px;color:#22302B}a{color:#2F5D50}</style>
+</head>
+<body>
+<h2>Returning to MiVendor...</h2>
+<p>If nothing happens, <a id="go" href="#">click here</a>.</p>
+<p style="color:#66736E;font-size:90%">This must be opened on the same computer where MiVendor is running.</p>
+<script>
+// Square only returns to an https page, so this page hands the sign-in back to MiVendor on this computer.
+// It stores and sends nothing anywhere else. The code is useless without the secret check value that only
+// the MiVendor program on this computer holds (PKCE).
+(function () {
+  var allowed = ["code", "state", "error", "error_description", "response_type"];
+  var src = new URLSearchParams(window.location.search), out = new URLSearchParams();
+  allowed.forEach(function (k) { var v = src.get(k); if (v !== null && v.length < 2048) out.set(k, v); });
+  var target = "http://127.0.0.1:53682/square-callback?" + out.toString();
+  document.getElementById("go").href = target;
+  window.location.replace(target);
+})();
+</script>
+</body>
+</html>
